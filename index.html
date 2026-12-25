@@ -2,15 +2,52 @@
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Audacity for Chromebook | Install or update</title>
 <style>
-*{box-sizing:border-box}body{margin:0;color:#152847;background:#eff3f8;font:17px/1.55 system-ui,sans-serif}main{max-width:780px;margin:4vh auto;padding:18px}header,section{padding:clamp(20px,4vw,36px);border-radius:20px;margin-bottom:18px;background:white}header{background:#13294b;color:white}small{font-weight:700;letter-spacing:1.2px;color:#9fceff}h1{margin:8px 0;font-size:clamp(27px,5vw,42px);line-height:1.15}h2{font-size:22px;margin:0 0 12px}p{margin:10px 0}header p{color:#dfebff}a{color:#154ea1}button{cursor:pointer;border:0;border-radius:10px;font:inherit;font-weight:700;padding:13px 20px;background:#a5e8d7;color:#122948;margin:12px 0}button:hover{background:#cbfff2}button:focus-visible{outline:3px solid orange}summary{cursor:pointer;font-weight:600}textarea{width:100%;height:145px;font:14px/1.45 monospace;padding:10px;margin-top:10px}li{margin:10px 0}ol{margin:0;padding-left:22px}aside{padding:14px;background:#fff4dd;border-left:4px solid #d88722;margin:12px 0}footer{font-size:15px}#feedback{font-weight:600;color:#a5e8d7}</style>
+*{box-sizing:border-box}body{margin:0;color:#152847;background:#eff3f8;font:17px/1.55 system-ui,sans-serif}main{max-width:780px;margin:4vh auto;padding:18px}header,section{padding:clamp(20px,4vw,36px);border-radius:20px;margin-bottom:18px;background:white}header{background:#13294b;color:white}small{font-weight:700;letter-spacing:1.2px;color:#9fceff}h1{margin:8px 0;font-size:clamp(27px,5vw,42px);line-height:1.15}h2{font-size:22px;margin:0 0 12px}p{margin:10px 0}header p{color:#dfebff}a{color:#154ea1}button{cursor:pointer;border:0;border-radius:10px;font:inherit;font-weight:700;padding:13px 20px;background:#a5e8d7;color:#122948;margin:12px 0}button:hover{background:#cbfff2}button:focus-visible{outline:3px solid orange}summary{cursor:pointer;font-weight:600}textarea{width:100%;height:145px;font:14px/1.45 monospace;padding:10px;margin-top:10px}li{margin:10px 0}ol{margin:0;padding-left:22px}aside{padding:14px;background:#fff4dd;border-left:4px solid #d88722;margin:12px 0}footer{font-size:15px}#feedback{font-weight:600;color:#a5e8d7}.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:14px;margin:20px 0}.choice{display:flex;flex-direction:column;border:1px solid #526a89;padding:16px;border-radius:14px}.choice p{font-size:15px;flex:1;margin:0 0 12px}.choice button{margin:0 0 12px;padding:12px 6px;font-size:16px}.choice:last-child button{background:#bcd9ff}.choice:last-child button:hover{background:#e1efff}.choice a{color:#d6eaff;font-size:14px}.choice div{display:flex;justify-content:space-between;gap:6px}details{margin-top:12px}textarea{border-radius:8px}#feedback:focus{outline:none}footer{padding:0 8px}</style>
 <main><header><small>UNOFFICIAL ANDROID PREVIEW</small><h1>Audacity for Chromebook</h1>
-<p>Install or update from the Linux Terminal. You don’t need a .deb file, a Windows PC or a download path.</p>
-<button id="copy">Copy install command</button><div id="feedback" role="status"></div>
-<details id="details"><summary>Review the command</summary><p>Installs adb and curl if needed, downloads the Android app from GitHub, checks its SHA-256 checksum and installs it on this Chromebook. The temporary download is removed afterward.</p><textarea aria-label="Installation command" readonly id="command">(set -e; command -v adb >/dev/null &amp;&amp; command -v curl >/dev/null || { sudo apt-get update &amp;&amp; sudo apt-get install -y adb curl || exit 1; }; work=$(mktemp -d); trap 'rm -f "$work/Audacity.apk"; rmdir "$work"' EXIT; cd "$work"; curl -fL --retry 2 -o Audacity.apk https://github.com/SilentWolf75/Audacity-Chromebook/releases/download/v1.0.0-preview/Audacity-Android-Experimental-x86_64.apk; echo 'c9ecc6a967f01694e295edd08270ff6f4d8916249218bcd536a1fc8b5c50012a  Audacity.apk' | sha256sum -c -; adb connect arc:5555; echo 'Choose Allow on your Chromebook if prompted.'; timeout 90 adb -s arc:5555 wait-for-device || { echo 'Check ADB debugging and choose Allow, then try again.'; exit 1; }; adb -s arc:5555 shell getprop ro.product.cpu.abilist | tr -d '\r' | grep -qw x86_64 || { echo 'This build needs x86-64 Android.'; exit 1; }; adb -s arc:5555 install -r Audacity.apk)</textarea></details></header>
+
+<p>Choose a version to copy its install command. Paste it into your Chromebook’s Linux Terminal to install or update. You can keep both versions.</p>
+<div class="choices">
+<div class="choice">
+<button type="button" data-version="original">Install Audacity Original</button>
+<p>Local playback and recording worked on an Acer Chromebook 315. Look for Audacity Android Experimental in the launcher.</p>
+<div><a href="https://github.com/SilentWolf75/Audacity-Chromebook/releases/download/v1.0.0-preview/Audacity-Android-Experimental-x86_64.apk" aria-label="Download Audacity Original APK">Direct APK</a><a href="https://github.com/SilentWolf75/Audacity-Chromebook/releases/tag/v1.0.0-preview" aria-label="Audacity Original release notes">Release notes</a></div>
+</div>
+<div class="choice">
+<button type="button" data-version="beta">Install Audacity 4.1 Beta</button>
+<p>Try timed recording, macros and clip fades. This beta is untested on Chromebook. Use copies of your projects.</p>
+<div><a href="https://github.com/SilentWolf75/Audacity-Chromebook/releases/download/v4.1.0-beta.1/Audacity-4.1.0-beta1-x86_64.apk" aria-label="Download Audacity 4.1 Beta APK">Direct APK</a><a href="https://github.com/SilentWolf75/Audacity-Chromebook/releases/tag/v4.1.0-beta.1" aria-label="Audacity 4.1 Beta release notes">Release notes</a></div>
+</div>
+</div>
+<div id="feedback" role="status" tabindex="-1"></div>
+<details><summary>What does the command do?</summary><p>It installs ADB and curl if needed, downloads the APK from GitHub, verifies its SHA-256 checksum and checks the Android architecture before installation. It removes the temporary download afterward.</p></details>
+<details><summary>Review Audacity Original command</summary><textarea readonly id="original" aria-label="Audacity Original install command">(set -e; command -v adb >/dev/null &amp;&amp; command -v curl >/dev/null || { sudo apt-get update &amp;&amp; sudo apt-get install -y adb curl || exit 1; }; work=$(mktemp -d); trap 'rm -f "$work/Audacity.apk"; rmdir "$work"' EXIT; cd "$work"; curl -fL --retry 2 -o Audacity.apk https://github.com/SilentWolf75/Audacity-Chromebook/releases/download/v1.0.0-preview/Audacity-Android-Experimental-x86_64.apk; echo 'c9ecc6a967f01694e295edd08270ff6f4d8916249218bcd536a1fc8b5c50012a  Audacity.apk' | sha256sum -c -; adb connect arc:5555; echo 'Choose Allow on your Chromebook if prompted.'; timeout 90 adb -s arc:5555 wait-for-device || { echo 'Check ADB debugging and choose Allow, then try again.'; exit 1; }; adb -s arc:5555 shell getprop ro.product.cpu.abilist | tr -d '\r' | grep -qw x86_64 || { echo 'This build needs x86-64 Android.'; exit 1; }; adb -s arc:5555 install -r Audacity.apk)</textarea></details>
+<details><summary>Review Audacity 4.1 Beta command</summary><textarea readonly id="beta" aria-label="Audacity 4.1 Beta install command">(set -e; command -v adb >/dev/null &amp;&amp; command -v curl >/dev/null || { sudo apt-get update &amp;&amp; sudo apt-get install -y adb curl || exit 1; }; work=$(mktemp -d); trap 'rm -f "$work/Audacity.apk"; rmdir "$work"' EXIT; cd "$work"; curl -fL --retry 2 -o Audacity.apk https://github.com/SilentWolf75/Audacity-Chromebook/releases/download/v4.1.0-beta.1/Audacity-4.1.0-beta1-x86_64.apk; echo '4a49cc4fba30c9efc2ad2113d4280e655dbd78ed959024debbab987c4af54bc6  Audacity.apk' | sha256sum -c -; adb connect arc:5555; echo 'Choose Allow on your Chromebook if prompted.'; timeout 90 adb -s arc:5555 wait-for-device || { echo 'Check ADB debugging and choose Allow, then try again.'; exit 1; }; adb -s arc:5555 shell getprop ro.product.cpu.abilist | tr -d '\r' | grep -qw x86_64 || { echo 'This build needs x86-64 Android.'; exit 1; }; adb -s arc:5555 install -r Audacity.apk)</textarea></details>
+</header>
 <section><h2>Before you start</h2><p>Requires an Intel or AMD Chromebook with x86-64 Android 9 or newer and Linux Terminal. Save your work and close Audacity.</p><details><summary>First time enabling ADB debugging?</summary><aside><strong>Turning ADB off later requires a factory reset</strong> that erases local data. ADB applies to all accounts. <a href="https://support.google.com/chromebook/answer/9770692">Read Google’s instructions</a>.</aside>In Settings, set up the Linux development environment. Open <b>Develop Android apps → Enable ADB debugging</b>, restart and confirm. Stop if asked to reset the device.</details></section>
-<section><h2>Install in three steps</h2><ol><li>Select <b>Copy install command</b> above.</li><li>Open <b>Terminal</b> and select your Linux environment. Press <b>Ctrl + Shift + V</b> to paste, then <b>Enter</b>.</li><li>Choose <b>Allow</b> if Android asks about debugging. When Terminal says <b>Success</b>, open <b>Audacity Android Experimental</b> from the launcher.</li></ol></section>
-<footer><a href="https://github.com/SilentWolf75/Audacity-Chromebook/releases/download/v1.0.0-preview/Audacity-Android-Experimental-x86_64.apk">Direct APK for ADB users</a> · <a href="https://github.com/SilentWolf75/Audacity-Chromebook/releases/tag/v1.0.0-preview">Release notes and checksums</a><p>Local files, playback and recording worked on an Acer Chromebook 315. Download Drive files first. Saving and exporting to shared storage are unfinished. The new installation command still needs a Chromebook test.</p></footer></main>
+
+<section><h2>Install in three steps</h2><ol>
+<li>Select the install button for the version you want. Wait for the copy confirmation.</li>
+<li>Open <b>Terminal</b> and select your Linux environment. Right-click inside the terminal to paste, or press <b>Ctrl + Shift + V</b>. On a touchpad, try a two-finger tap. Press <b>Enter</b>.</li>
+<li>Choose <b>Allow</b> if Android asks about debugging. When you see <b>Success</b>, open <b>Audacity Android Experimental</b> or <b>Audacity 4.1 Beta</b> from the launcher.</li>
+</ol></section>
+<footer><p>Download Google Drive files to Downloads before opening them. Saving and exporting to shared storage are still experimental.</p></footer></main>
 <script>
-const box=document.getElementById('command'), feedback=document.getElementById('feedback');
-document.getElementById('copy').onclick=async()=>{try{await navigator.clipboard.writeText(box.value);feedback.textContent='Copied. Paste into Linux Terminal with Ctrl + Shift + V.'}catch{document.getElementById('details').open=true;box.focus();box.select();feedback.textContent='Press Ctrl + C to copy the selected command.'}};
+const feedback = document.getElementById('feedback');
+for (const button of document.querySelectorAll('button[data-version]')) {
+  const box = document.getElementById(button.dataset.version);
+  const label = box.getAttribute('aria-label');
+  button.onclick = async () => {
+    feedback.textContent = '';
+    try {
+      await navigator.clipboard.writeText(box.value);
+      feedback.textContent = label + ' copied. Right-click in Linux Terminal to paste, then press Enter.';
+      feedback.focus();
+    } catch {
+      feedback.textContent = 'Press Ctrl + C to copy the selected ' + label + '.';
+      box.parentElement.open = true;
+      box.focus();
+      box.select();
+    }
+  };
+}
 </script></html>
